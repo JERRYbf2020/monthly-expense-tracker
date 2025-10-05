@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>每月必要開支統計</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>每月必要開支統計</h1>
+        
+        <div class="expense-form">
+            <h2>添加支出項目</h2>
+            <form id="expenseForm">
+                <input type="text" id="itemName" placeholder="支出項目名稱" required>
+                <input type="number" id="itemAmount" placeholder="金額 (元)" min="0" step="0.01" required>
+                <button type="submit">添加</button>
+            </form>
+        </div>
+        
+        <div class="expense-list">
+            <h2>支出清單</h2>
+            <table id="expenseTable">
+                <thead>
+                    <tr>
+                        <th>項目名稱</th>
+                        <th>金額</th>
+                        <th>日期</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody id="expenseList">
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="total-section">
+            <h2>總計： <span id="totalAmount">0</span> 元</h2>
+            <div class="action-buttons">
+                <input type="file" id="importFile" accept=".xlsx" style="display: none;">
+                <button id="importBtn">匯入 Excel</button>
+                <button id="exportBtn">儲存為 Excel</button>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
