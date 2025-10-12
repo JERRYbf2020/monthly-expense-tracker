@@ -15,6 +15,7 @@
             <form id="expenseForm">
                 <input type="text" id="itemName" placeholder="支出項目名稱" required>
                 <input type="number" id="itemAmount" placeholder="金額 (元)" min="0" step="0.01" required>
+                <textarea id="itemNotes" placeholder="可記錄額外資訊" rows="1"></textarea>
                 <button type="submit">添加</button>
             </form>
         </div>
@@ -26,7 +27,7 @@
                     <tr>
                         <th>項目名稱</th>
                         <th>金額</th>
-                        <th>日期</th>
+                        <th>備註</th>
                         <th>操作</th>
                     </tr>
                 </thead>
@@ -35,12 +36,29 @@
             </table>
         </div>
         
-        <div class="total-section">
+    <div class="total-section">
             <h2>總計： <span id="totalAmount">0</span> 元</h2>
             <div class="action-buttons">
                 <input type="file" id="importFile" accept=".xlsx" style="display: none;">
                 <button id="importBtn">匯入 Excel</button>
                 <button id="exportBtn">儲存為 Excel</button>
+            </div>
+        </div>
+
+        <!-- 編輯Modal -->
+        <div id="editModal" class="modal" onclick="if(event.target===this) this.style.display='none';">
+            <div class="modal-content">
+                <h3>編輯支出項目</h3>
+                <label for="modalName">項目名稱:</label>
+                <input type="text" id="modalName" placeholder="項目名稱" required>
+                <label for="modalAmount">金額 (元):</label>
+                <input type="number" id="modalAmount" min="0" step="0.01" placeholder="金額" required>
+                <label for="modalNotes">備註 (選填):</label>
+                <textarea id="modalNotes" placeholder="可記錄額外資訊"></textarea>
+                <div class="modal-buttons">
+                    <button id="modalSave">儲存</button>
+                    <button id="modalCancel">取消</button>
+                </div>
             </div>
         </div>
     </div>
